@@ -5,7 +5,7 @@
     ./bitwarden.nix
     ./ssh.nix
     ./git.nix
-    ./firefox.nix
+    ./programs.nix
   ];
 
   home.username = "jackson";
