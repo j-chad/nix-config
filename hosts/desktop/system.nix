@@ -50,13 +50,22 @@
     extraGroups = [ "wheel" "networkmanager" ];
   };
 
-  environment.systemPackages = with pkgs; [
-    git
-    vim
-    wget
-    curl
-    btrfs-progs
-  ];
+  environment = {
+    shells = [ pkgs.zsh ];
+    systemPackages = with pkgs; [
+      git
+      vim
+      wget
+      curl
+      btrfs-progs
+      micro
+    ];
+    variables = {
+      EDITOR = "micro";
+      SYSTEMD_EDITOR = "micro";
+    };
+  };
+
 
   # This option defines the first version of NixOS you have installed on this particular machine,
   # and is used to maintain compatibility with application data (e.g. databases) created on older NixOS versions.
