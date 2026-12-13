@@ -6,6 +6,7 @@
     ./ssh.nix
     ./git.nix
     ./programs.nix
+    ./direnv.nix
   ];
 
   home.username = "jackson";

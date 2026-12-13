@@ -16,8 +16,8 @@
   time.timeZone = "Pacific/Auckland";
   i18n.defaultLocale = "en_NZ.UTF-8";
   services.xserver.xkb = {
-	layout = "us";
-	variant = "";
+    layout = "us";
+    variant = "";
   };
   console.useXkbConfig = true;
 
@@ -44,16 +44,19 @@
   hardware.graphics.enable = true;
   hardware.nvidia = {
     modesetting.enable = true;
-    powerManagement.enable = false;
+    powerManagement.enable = true;
     open = true; # RTX 3060 (Ampere) supports the open kernel module
     nvidiaSettings = true;
   };
 
   zramSwap.enable = true;
 
+  programs.zsh.enable = true;
+
   users.users.jackson = {
     isNormalUser = true;
     extraGroups = [ "wheel" "networkmanager" ];
+    shell = pkgs.zsh;
   };
 
   environment = {
